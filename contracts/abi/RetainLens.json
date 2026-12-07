@@ -1,0 +1,858 @@
+[
+  {
+    "type": "constructor",
+    "inputs": [
+      {
+        "name": "escrow_",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "escrow",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract RetainEscrow"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getLoans",
+    "inputs": [
+      {
+        "name": "fromId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "limit",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rows",
+        "type": "tuple[]",
+        "internalType": "struct RetainLens.LoanRow[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "loan",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.Loan",
+            "components": [
+              {
+                "name": "borrower",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "status",
+                "type": "uint8",
+                "internalType": "enum RetainEscrow.Status"
+              },
+              {
+                "name": "maturity",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "lender",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "collateral",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "cell",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "count",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "repayAmount",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          },
+          {
+            "name": "reservation",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.Reservation",
+            "components": [
+              {
+                "name": "lineId",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "hype",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "retainDeposit",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "preFundedTopUp",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "autoExecute",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "submitter",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "maxTopUpHype",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          },
+          {
+            "name": "rc",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "matured",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getOffers",
+    "inputs": [
+      {
+        "name": "fromId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "limit",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rows",
+        "type": "tuple[]",
+        "internalType": "struct RetainLens.OfferRow[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.Offer",
+            "components": [
+              {
+                "name": "lender",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "termDays",
+                "type": "uint8",
+                "internalType": "uint8"
+              },
+              {
+                "name": "rateBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "collateral",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "hypePerToken",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "minBorrowHype",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "available",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getPositions",
+    "inputs": [
+      {
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "fromId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "scan",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "offers",
+        "type": "tuple[]",
+        "internalType": "struct RetainLens.OfferRow[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "offer",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.Offer",
+            "components": [
+              {
+                "name": "lender",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "termDays",
+                "type": "uint8",
+                "internalType": "uint8"
+              },
+              {
+                "name": "rateBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "collateral",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "hypePerToken",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "minBorrowHype",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "available",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "refiLines",
+        "type": "tuple[]",
+        "internalType": "struct RetainLens.RefiLineRow[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "line",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.RefiLine",
+            "components": [
+              {
+                "name": "lender",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "active",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "reserveExpiry",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "collateral",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "refiInterestBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "refiDuration",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "commitmentFeeBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "refiPrincipalPerToken",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "free",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "reserved",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "bondRetain",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "loans",
+        "type": "tuple[]",
+        "internalType": "struct RetainLens.LoanRow[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "loan",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.Loan",
+            "components": [
+              {
+                "name": "borrower",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "status",
+                "type": "uint8",
+                "internalType": "enum RetainEscrow.Status"
+              },
+              {
+                "name": "maturity",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "lender",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "collateral",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "cell",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "count",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "repayAmount",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          },
+          {
+            "name": "reservation",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.Reservation",
+            "components": [
+              {
+                "name": "lineId",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "hype",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "retainDeposit",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "preFundedTopUp",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "autoExecute",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "submitter",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "maxTopUpHype",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          },
+          {
+            "name": "rc",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "matured",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
+      },
+      {
+        "name": "claimableHype",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "getRefiLines",
+    "inputs": [
+      {
+        "name": "fromId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "limit",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "rows",
+        "type": "tuple[]",
+        "internalType": "struct RetainLens.RefiLineRow[]",
+        "components": [
+          {
+            "name": "id",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "line",
+            "type": "tuple",
+            "internalType": "struct RetainEscrow.RefiLine",
+            "components": [
+              {
+                "name": "lender",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "active",
+                "type": "bool",
+                "internalType": "bool"
+              },
+              {
+                "name": "reserveExpiry",
+                "type": "uint64",
+                "internalType": "uint64"
+              },
+              {
+                "name": "collateral",
+                "type": "address",
+                "internalType": "address"
+              },
+              {
+                "name": "refiInterestBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "refiDuration",
+                "type": "uint32",
+                "internalType": "uint32"
+              },
+              {
+                "name": "commitmentFeeBps",
+                "type": "uint16",
+                "internalType": "uint16"
+              },
+              {
+                "name": "refiPrincipalPerToken",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "free",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "reserved",
+                "type": "uint256",
+                "internalType": "uint256"
+              },
+              {
+                "name": "bondRetain",
+                "type": "uint256",
+                "internalType": "uint256"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "pendingReward",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "ok",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "protocolState",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "state",
+        "type": "tuple",
+        "internalType": "struct RetainLens.ProtocolState",
+        "components": [
+          {
+            "name": "escrow",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "cellImpl",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "retainToken",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "tokenSetter",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "retainPerHype",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "lenderLineBond",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "offerCount",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "loanCount",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "refiLineCount",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "minOfferHype",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "minBorrowHype",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "maxRateBps",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "maxCommitmentFeeBps",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "timestamp",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "quoteBorrow",
+    "inputs": [
+      {
+        "name": "offerId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "count",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valid",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "principal",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "repayAmount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "maturityIfNow",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "quoteRefinance",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "offerId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "valid",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "newPrincipal",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "topUp",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "newRepayAmount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "newMaturityIfNow",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "quoteRoll",
+    "inputs": [
+      {
+        "name": "loanId",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "refiLineId",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "quote",
+        "type": "tuple",
+        "internalType": "struct RetainLens.RollQuote",
+        "components": [
+          {
+            "name": "expiryOk",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "reservable",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "executable",
+            "type": "bool",
+            "internalType": "bool"
+          },
+          {
+            "name": "reservedHype",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "commitmentFee",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "retainDeposit",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "refiUsed",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "topUp",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "newRepayAmount",
+            "type": "uint256",
+            "internalType": "uint256"
+          },
+          {
+            "name": "newMaturityIfNow",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  }
+]
