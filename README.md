@@ -39,6 +39,7 @@ Three contracts. [`RetainEscrow`](contracts/src/RetainEscrow.sol) holds every of
 | RetainEscrow | [`0x1c3ad48dedf52fd1ea547535ebaada89eebec81d`](https://elyscan.live/address/0x1c3ad48dedf52fd1ea547535ebaada89eebec81d) | offers, reserve lines, loans, every payout |
 | RetainCell | [`0xda2034cb9ddcf713da41a36a86a588987b9b5f55`](https://elyscan.live/address/0xda2034cb9ddcf713da41a36a86a588987b9b5f55) | the code each 45-byte cell runs by `DELEGATECALL` |
 | RetainLens | [`0xd3b8b21e3d1b843309eadf905c6cc178a5edc712`](https://elyscan.live/address/0xd3b8b21e3d1b843309eadf905c6cc178a5edc712) | paging and quotes, read-only |
+| $RETAIN | [`0x95b1a956c528cad84ae1781896f9a798c38e2dc8`](https://elyscan.live/address/0x95b1a956c528cad84ae1781896f9a798c38e2dc8) | reservation deposits and reserve-line bonds |
 
 Deployed at block 19161727 on Elysium, chain 99901. The ABIs are in [`contracts/abi/`](contracts/abi), the addresses in [`contracts/deployments/99901.json`](contracts/deployments/99901.json).
 
@@ -393,7 +394,7 @@ function _setRetainToken(address token_) private {
 }
 ```
 
-`retainToken()` returns the zero address. Until it is linked, `createRefiLine` and `reserveRoll` revert with `RetainTokenNotSet`; offers, borrowing, repaying, claims, rewards and public refinancing all work.
+`retainToken()` returns `0x95b1a956c528cad84ae1781896f9a798c38e2dc8`. `setRetainToken` now reverts for everyone: `TokenAlreadySet` for the deployer, `UnauthorizedSetter` for any other caller.
 
 RetainEscrow takes no fee of its own. Every HYPE a borrower pays goes to a lender, and every $RETAIN deposit and bond goes back to whoever posted it.
 
