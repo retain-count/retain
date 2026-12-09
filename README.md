@@ -394,7 +394,9 @@ function _setRetainToken(address token_) private {
 }
 ```
 
-`retainToken()` returns `0x95b1a956c528cad84ae1781896f9a798c38e2dc8`. `setRetainToken` now reverts for everyone: `TokenAlreadySet` for the deployer, `UnauthorizedSetter` for any other caller.
+`retainToken()` returns `0x95b1a956c528cad84ae1781896f9a798c38e2dc8`, linked once in [`0x51eed499…`](https://elyscan.live/tx/0x51eed4993a4b915b5eaf371e017080d1c58de6d02e9a864eb27e9a85246b002f). That address is the only official `$RETAIN` contract accepted by RetainEscrow on Elysium (market page: [`dexscreener.com/elysium/0x95b1a956c528cad84ae1781896f9a798c38e2dc8`](https://dexscreener.com/elysium/0x95b1a956c528cad84ae1781896f9a798c38e2dc8)); unrelated contracts on the same chain may share the ticker. `setRetainToken` now reverts for everyone: `TokenAlreadySet` for the deployer, `UnauthorizedSetter` for any other caller.
+
+Loan #1 completed the full lifecycle on Elysium mainnet — sealed, rolled onto a reserve line (`RC 1 -> 2 -> 1`) in [`0x535a4ba6…`](https://elyscan.live/tx/0x535a4ba6ae36a556aec8220c5eee57f6e0d7d4aa46455b40a530d57034436436), and repaid in full in [`0x57f873d7…`](https://elyscan.live/tx/0x57f873d762499a60d9acea27bd43e797c351dae2d580617c3690620d720d5949) — readable without a wallet at [`https://retaincount.xyz/#loan/1`](https://retaincount.xyz/#loan/1).
 
 RetainEscrow takes no fee of its own. Every HYPE a borrower pays goes to a lender, and every $RETAIN deposit and bond goes back to whoever posted it.
 
@@ -476,7 +478,8 @@ Ids start at 1. `fromId` 0 returns up to `limit − 1` rows from id 1 ([L228](ht
 
 - ABIs: [`contracts/abi/`](contracts/abi), one JSON file per contract and interface.
 - Addresses and the deployment block: [`contracts/deployments/99901.json`](contracts/deployments/99901.json).
-- The site's own reads: `https://retaincount.xyz/data/live.json` holds the open offers, reserve lines, loans with their `rc`, and `claimableHype`, and `https://retaincount.xyz/data/site_data.json` holds the token list, pool prices, round-trip quotes and price paths the site draws.
+- The site's live JSON endpoints (no API key): [`https://data.retaincount.xyz/live.json`](https://data.retaincount.xyz/live.json) holds open and filled offers, reserve lines, active and settled loans with their `rc` and event ledger, and `claimableHype` (refreshed every 15 seconds); [`https://data.retaincount.xyz/site_data.json`](https://data.retaincount.xyz/site_data.json) holds the token universe, pool prices, V4Quoter round-trip quotes and price paths.
+- Wallet-free protocol summary and permanent loan receipts: [`https://retaincount.xyz/llms.txt`](https://retaincount.xyz/llms.txt) and `https://retaincount.xyz/#loan/<loanId>` (such as [`https://retaincount.xyz/#loan/1`](https://retaincount.xyz/#loan/1)).
 
 ## Build and test
 
@@ -555,10 +558,12 @@ retainToken: 0x0000000000000000000000000000000000000000
 PASS at block 19161843
 ```
 
-The same sources are matched on Sourcify:
+The same sources are matched on Sourcify (all three contracts `exact_match`) and verified on Elyscan (`RetainEscrow` and `RetainLens`):
 
 ```sh
 curl -s https://sourcify.dev/server/v2/contract/99901/0x1c3ad48dedf52fd1ea547535ebaada89eebec81d | jq .match
+# verify any loan's 45-byte EIP-1167 cell bytecode and collateral balance directly against RPC
+python3 contracts/script/verify_cell.py 1 --rpc-url $RPC
 ```
 
 ## What it relies on
