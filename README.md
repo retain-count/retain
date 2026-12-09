@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://repo.sourcify.dev/99901/0x1c3ad48dedf52fd1ea547535ebaada89eebec81d"><img alt="sourcify" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fsourcify.dev%2Fserver%2Fv2%2Fcontract%2F99901%2F0x1c3ad48dedf52fd1ea547535ebaada89eebec81d&query=%24.match&label=sourcify&style=flat&labelColor=09231B&color=009E64"></a>
+  <a href="https://github.com/retain-count/retain/actions/workflows/verify.yml"><img alt="foundry + halmos" src="https://img.shields.io/github/actions/workflow/status/retain-count/retain/verify.yml?branch=main&label=foundry%20%2B%20halmos&style=flat&labelColor=09231B&color=009E64"></a>
   <a href="contracts/foundry.toml"><img alt="solc 0.8.30" src="https://img.shields.io/badge/solc-0.8.30-4A6058?style=flat&labelColor=09231B"></a>
   <a href="https://elyscan.live/address/0x1c3ad48dedf52fd1ea547535ebaada89eebec81d"><img alt="Elysium 99901" src="https://img.shields.io/badge/Elysium-99901-009E64?style=flat&labelColor=09231B"></a>
   <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-D48817?style=flat&labelColor=09231B"></a>
@@ -510,6 +511,13 @@ Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 427.79ms (495.95ms 
 Ran 2 tests for test/RetainInvariant.t.sol:RetainInvariantTest
 Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.91s (1.90s CPU time)
 Ran 8 test suites in 1.91s (3.04s CPU time): 44 tests passed, 0 failed, 1 skipped (45 total tests)
+```
+
+Symbolic invariant checks ([`contracts/test/RetainHalmos.t.sol`](contracts/test/RetainHalmos.t.sol)) run in CI alongside the Foundry suite ([`.github/workflows/verify.yml`](.github/workflows/verify.yml)):
+
+```sh
+cd contracts
+HALMOS_ALLOW_DOWNLOAD=1 halmos --contract RetainHalmosTest --solver bitwuzla-0.8.1 --solver-threads 2 --solver-timeout-branching 100ms --solver-timeout-assertion 60s --statistics --no-status
 ```
 
 The Elysium suite runs the same contracts against Elysium state at block 15,181,546:
