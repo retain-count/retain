@@ -481,6 +481,8 @@ Ids start at 1. `fromId` 0 returns up to `limit − 1` rows from id 1 ([L228](ht
 - Addresses and the deployment block: [`contracts/deployments/99901.json`](contracts/deployments/99901.json).
 - The site's live JSON endpoints (no API key): [`https://data.retaincount.xyz/live.json`](https://data.retaincount.xyz/live.json) holds open and filled offers, reserve lines, active and settled loans with their `rc` and event ledger, and `claimableHype` (refreshed every 15 seconds); [`https://data.retaincount.xyz/site_data.json`](https://data.retaincount.xyz/site_data.json) holds the token universe, pool prices, V4Quoter round-trip quotes and price paths.
 - Wallet-free protocol summary and permanent loan receipts: [`https://retaincount.xyz/llms.txt`](https://retaincount.xyz/llms.txt) and `https://retaincount.xyz/#loan/<loanId>` (such as [`https://retaincount.xyz/#loan/1`](https://retaincount.xyz/#loan/1)).
+- A command line with no dependencies, [`contracts/script/retain_cli.py`](contracts/script/retain_cli.py): `status`, `offers`, `loans` and `verify <loanId>` read at one block, `quote-lender` works out a lender's terms from a token's recorded hours, and `build-tx` prints unsigned transactions as `cast send` lines. It takes no key and sends nothing.
+- For agents: [`skills/retain/SKILL.md`](skills/retain/SKILL.md), installed with `npx skills add retain-count/retain`.
 
 ## Build and test
 
@@ -572,6 +574,8 @@ The same sources are matched on Sourcify (all three contracts `exact_match`) and
 curl -s https://sourcify.dev/server/v2/contract/99901/0x1c3ad48dedf52fd1ea547535ebaada89eebec81d | jq .match
 # verify any loan's 45-byte EIP-1167 cell bytecode and collateral balance directly against RPC
 python3 contracts/script/verify_cell.py 1 --rpc-url $RPC
+# the same check with every read pinned to one block
+python3 contracts/script/retain_cli.py verify 1 --rpc-url $RPC
 ```
 
 ## What it relies on
