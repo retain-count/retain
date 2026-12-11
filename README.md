@@ -483,6 +483,7 @@ Ids start at 1. `fromId` 0 returns up to `limit − 1` rows from id 1 ([L228](ht
 - Wallet-free protocol summary and permanent loan receipts: [`https://retaincount.xyz/llms.txt`](https://retaincount.xyz/llms.txt) and `https://retaincount.xyz/#loan/<loanId>` (such as [`https://retaincount.xyz/#loan/1`](https://retaincount.xyz/#loan/1)).
 - A command line with no dependencies, [`contracts/script/retain_cli.py`](contracts/script/retain_cli.py): `status`, `offers`, `loans` and `verify <loanId>` read at one block, `quote-lender` works out a lender's terms from a token's recorded hours, and `build-tx` prints unsigned transactions as `cast send` lines. It takes no key and sends nothing.
 - For agents: [`skills/retain/SKILL.md`](skills/retain/SKILL.md), installed with `npx skills add retain-count/retain`.
+- For MCP clients (Claude, Codex, Cursor): [`mcp/`](mcp), run with `npx -y retain-mcp` (read-only and unsigned transactions; zero runtime dependencies).
 
 ## Build and test
 

@@ -1,0 +1,17 @@
+{
+  "name": "retain-mcp",
+  "version": "1.0.0",
+  "mcpName": "io.github.retain-count/retain",
+  "description": "MCP server for Retain fixed-term oracle-free HYPE lending on Elysium (chain 99901). Read-only + unsigned tx builder.",
+  "type": "module",
+  "bin": { "retain-mcp": "./bin/retain-mcp.mjs" },
+  "files": ["bin/", "src/", "README.md", "LICENSE", "server.json"],
+  "engines": { "node": ">=18.0.0" },
+  "dependencies": {},
+  "license": "MIT",
+  "homepage": "https://retaincount.xyz",
+  "repository": { "type": "git", "url": "https://github.com/retain-count/retain.git", "directory": "mcp" },
+  "bugs": { "url": "https://github.com/retain-count/retain/issues" },
+  "keywords": ["mcp", "model-context-protocol", "retain", "elysium", "hyperliquid", "defi", "lending", "eip-1167"],
+  "scripts": { "test": "node --test test/retain_mcp.test.mjs" }
+}
