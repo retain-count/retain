@@ -192,7 +192,7 @@ test('Stdio lifecycle, version negotiation, discovery, resources and errors', as
   ]);
   assert.deepEqual(frames.map((frame) => frame.id), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, null, 11]);
   assert.deepEqual(frames[0].result, { protocolVersion: '2025-03-26', capabilities: { tools: {}, resources: {} },
-    serverInfo: { name: 'retain-mcp', version: '1.0.0' } });
+    serverInfo: { name: 'retain-mcp', version: '1.0.1' } });
   assert.deepEqual(frames[1].result, {});
   assert.equal(frames[2].result.protocolVersion, '2024-11-05');
   assert.equal(frames[3].result.protocolVersion, '2025-06-18');
@@ -207,7 +207,7 @@ test('Stdio lifecycle, version negotiation, discovery, resources and errors', as
   assert.equal(JSON.parse(frames[7].result.contents[0].text).contracts.RetainEscrow, ESCROW);
   assert.deepEqual(frames.slice(8).map((frame) => frame.error.code), [-32601, -32002, -32700, -32602]);
   assert.match((await run(process.execPath, [bin, '--help'])).stdout, /stdio/);
-  assert.equal((await run(process.execPath, [bin, '--version'])).stdout.trim(), 'retain-mcp 1.0.0');
+  assert.equal((await run(process.execPath, [bin, '--version'])).stdout.trim(), 'retain-mcp 1.0.1');
 });
 
 test('Status, offers, loan filters and quotes use pinned reads and tagged data', async () => {
@@ -250,7 +250,7 @@ test('Status, offers, loan filters and quotes use pinned reads and tagged data',
   const recent = calls.slice(from);
   assert.equal(recent.filter((row) => row.path === '/live.json').length, 3);
   assert.equal(recent.filter((row) => row.request?.method === 'eth_chainId').length, 7);
-  assert.ok(recent.every((row) => row.remoteFamily === 'IPv4' && row.ua === 'retain-mcp/1.0.0'));
+  assert.ok(recent.every((row) => row.remoteFamily === 'IPv4' && row.ua === 'retain-mcp/1.0.1'));
 });
 
 test('Cell checks reject wrong runtime, short collateral and nonempty ended cells', async () => {

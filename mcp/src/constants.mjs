@@ -1,5 +1,5 @@
 export const NAME = 'retain-mcp';
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 export const CHAIN_ID = 99901;
 export const RPC_URL = 'https://rpc.elysium.kinetiq.xyz';
 export const DATA_URL = 'https://data.retaincount.xyz';
